@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta name="description" content="Crea tu cuenta en CuchoStore y accede a envíos gratis, descuentos exclusivos y seguimiento de pedidos en tiempo real." />
+  <meta name="keywords" content="CuchoStore, registro, cuenta, tienda online, compras Ecuador" />
+  <meta name="author" content="CuchoStore" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:title" content="Registro — CuchoStore" />
+  <meta property="og:description" content="Únete a CuchoStore: la tienda que te da más por tu dinero." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_EC" />
+
+  <title>Crear cuenta — CuchoStore</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,900;1,300&family=Outfit:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+
+      <a href="/" class="logo" title="Ir al inicio de CuchoStore" aria-label="CuchoStore - Página principal">
+        <span class="logo-icon" aria-hidden="true">
+          <i class="fa-solid fa-basket-shopping"></i>
+        </span>
+        <span class="logo-name">Cucho<strong>Store</strong></span>
+      </a>
+
+      <nav class="main-nav" role="navigation" aria-label="Navegación principal">
+        <a href="/tienda" title="Explorar productos" class="nav-link">
+          <i class="fa-solid fa-store" aria-hidden="true"></i>
+          Tienda
+        </a>
+        <a href="/ofertas" title="Ver ofertas especiales" class="nav-link">
+          <i class="fa-solid fa-tag" aria-hidden="true"></i>
+          Ofertas
+        </a>
+        <a href="/login" title="Iniciar sesión en tu cuenta" class="nav-link nav-login">
+          <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+          Iniciar sesión
+        </a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main class="site-main" id="main-content" role="main">
+
+    <div class="page-layout">
+
+      <aside class="side-panel" aria-label="Beneficios de unirse a CuchoStore">
+
+        <div class="side-content">
+          <p class="side-eyebrow">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            Registro gratuito
+          </p>
+          <h1 class="side-title">
+            Tu tienda,<br/>
+            <em>tus reglas.</em>
+          </h1>
+          <p class="side-desc">
+            Miles de productos. Envíos rápidos.
+            Una experiencia que se adapta a ti.
+          </p>
+
+          <ul class="benefits-list" role="list" aria-label="Ventajas de crear una cuenta">
+            <li class="benefit-item">
+              <span class="benefit-icon" aria-hidden="true">
+                <i class="fa-solid fa-truck-fast"></i>
+              </span>
+              <div>
+                <strong>Envío gratis</strong>
+                <span>En tu primer pedido sin mínimo</span>
+              </div>
+            </li>
+            <li class="benefit-item">
+              <span class="benefit-icon" aria-hidden="true">
+                <i class="fa-solid fa-coins"></i>
+              </span>
+              <div>
+                <strong>Puntos CuchoCoins</strong>
+                <span>Acumula y canjea en cada compra</span>
+              </div>
+            </li>
+            <li class="benefit-item">
+              <span class="benefit-icon" aria-hidden="true">
+                <i class="fa-solid fa-bell"></i>
+              </span>
+              <div>
+                <strong>Alertas de precio</strong>
+                <span>Notificaciones cuando baje tu producto</span>
+              </div>
+            </li>
+            <li class="benefit-item">
+              <span class="benefit-icon" aria-hidden="true">
+                <i class="fa-solid fa-shield-halved"></i>
+              </span>
+              <div>
+                <strong>Compra protegida</strong>
+                <span>Garantía de devolución de 30 días</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="side-footer">
+          <p>¿Ya tienes cuenta?
+            <a href="/login" title="Ir a la página de inicio de sesión">
+              Inicia sesión
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </p>
+        </div>
+
+      </aside>
+
+      <section class="form-panel" aria-labelledby="register-title">
+
+        <div class="form-header">
+          <span class="step-badge" aria-label="Paso 1 de 1">
+            <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+            Nuevo registro
+          </span>
+          <h2 class="form-title" id="register-title">Crea tu cuenta</h2>
+          <p class="form-subtitle">Completa los campos para comenzar.</p>
+        </div>
+
+        <form
+          id="registerForm"
+          action="/api/register"
+          method="POST"
+          novalidate
+          aria-label="Formulario de registro de usuario en CuchoStore"
+        >
+
+          <div class="form-row">
+
+            <div class="field-group">
+              <label for="firstName" class="field-label">
+                <i class="fa-solid fa-user" aria-hidden="true"></i>
+                Nombre
+                <span class="req-mark" aria-hidden="true" title="Campo obligatorio">*</span>
+              </label>
+
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                class="field-input"
+                placeholder="Ej: Carlos"
+                required
+                minlength="2"
+                maxlength="40"
+                autocomplete="given-name"
+                aria-required="true"
+                aria-describedby="firstName-err"
+                title="Ingresa tu nombre (mínimo 2 caracteres)"
+              />
+              <span class="field-error" id="firstName-err" role="alert" aria-live="polite"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="lastName" class="field-label">
+                <i class="fa-solid fa-user" aria-hidden="true"></i>
+                Apellido
+                <span class="req-mark" aria-hidden="true" title="Campo obligatorio">*</span>
+              </label>
+
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                class="field-input"
+                placeholder="Ej: Gutiérrez"
+                required
+                minlength="2"
+                maxlength="60"
+                autocomplete="family-name"
+                aria-required="true"
+                aria-describedby="lastName-err"
+                title="Ingresa tu apellido (mínimo 2 caracteres)"
+              />
+              <span class="field-error" id="lastName-err" role="alert" aria-live="polite"></span>
+            </div>
+
+          </div>
+
+          <div class="field-group">
+            <label for="email" class="field-label">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              Correo electrónico
+              <span class="req-mark" aria-hidden="true" title="Campo obligatorio">*</span>
+            </label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="field-input"
+              placeholder="tu@correo.com"
+              required
+              autocomplete="email"
+              aria-required="true"
+              aria-describedby="email-err"
+              title="Ingresa un correo electrónico válido"
+            />
+            <span class="field-error" id="email-err" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="phone" class="field-label">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i>
+              Teléfono
+              <span class="optional-tag">(opcional)</span>
+            </label>
+
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              class="field-input"
+              placeholder="+593 99 000 0000"
+              pattern="[\+]?[0-9\s\-]{7,15}"
+              maxlength="20"
+              autocomplete="tel"
+              aria-describedby="phone-err"
+              title="Número de teléfono (opcional)"
+            />
+            <span class="field-error" id="phone-err" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="birthdate" class="field-label">
+              <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+              Fecha de nacimiento
+              <span class="req-mark" aria-hidden="true" title="Campo obligatorio">*</span>
+            </label>
+
+            <input
+              type="date"
+              id="birthdate"
+              name="birthdate"
+              class="field-input"
+              required
+              min="1900-01-01"
+              autocomplete="bday"
+              aria-required="true"
+              aria-describedby="birthdate-err"
+              title="Selecciona tu fecha de nacimiento (debes tener al menos 13 años)"
+            />
+            <span class="field-error" id="birthdate-err" role="alert" aria-live="polite"></span>
+          </div>
+
+          <fieldset class="radio-fieldset" aria-describedby="gender-err">
+            <legend class="field-label">
+              <i class="fa-solid fa-venus-mars" aria-hidden="true"></i>
+              Género
+              <span class="optional-tag">(opcional)</span>
+            </legend>
+            <div class="radio-group" role="group" aria-label="Selecciona tu género">
+
+              <label class="radio-option" for="genderM">
+                <input type="radio" id="genderM" name="gender" value="masculino" />
+                <span class="radio-box" aria-hidden="true"></span>
+                <i class="fa-solid fa-mars" aria-hidden="true"></i>
+                Masculino
+              </label>
+              <label class="radio-option" for="genderF">
+                <input type="radio" id="genderF" name="gender" value="femenino" />
+                <span class="radio-box" aria-hidden="true"></span>
+                <i class="fa-solid fa-venus" aria-hidden="true"></i>
+                Femenino
+              </label>
+              <label class="radio-option" for="genderO">
+                <input type="radio" id="genderO" name="gender" value="otro" />
+                <span class="radio-box" aria-hidden="true"></span>
+                <i class="fa-solid fa-genderless" aria-hidden="true"></i>
+                Otro
+              </label>
+            </div>
+            <span class="field-error" id="gender-err" role="alert" aria-live="polite"></span>
+          </fieldset>
+
+          <div class="field-group">
+            <label for="password" class="field-label">
+              <i class="fa-solid fa-lock" aria-hidden="true"></i>
+              Contraseña
+              <span class="req-mark" aria-hidden="true" title="Campo obligatorio">*</span>
+            </label>
+            <div class="pwd-wrap">
+
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="field-input"
+                placeholder="Mínimo 8 caracteres"
+                required
+                minlength="8"
+                maxlength="100"
+                autocomplete="new-password"
+                aria-required="true"
+                aria-describedby="password-err pwd-strength-label"
+                title="Crea una contraseña segura (mínimo 8 caracteres, una mayúscula y un número)"
+              />
+              <button
+                type="button"
+                class="pwd-toggle"
+                id="pwdToggle"
+                aria-label="Mostrar u ocultar contraseña"
+                title="Alternar visibilidad de contraseña"
+              >
+                <i class="fa-regular fa-eye" id="pwdIcon" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div
+              class="strength-bar"
+              role="progressbar"
+              aria-valuenow="0"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-label="Indicador de fuerza de contraseña"
+            >
+              <div class="strength-fill" id="strengthFill"></div>
+            </div>
+            <span class="strength-text" id="pwd-strength-label" aria-live="polite"></span>
+            <span class="field-error" id="password-err" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="confirmPassword" class="field-label">
+              <i class="fa-solid fa-lock-open" aria-hidden="true"></i>
+              Confirmar contraseña
+              <span class="req-mark" aria-hidden="true" title="Campo obligatorio">*</span>
+            </label>
+            <div class="pwd-wrap">
+              <input
+                type="password"
+                id="confirmPassword"
+                name="confirmPassword"
+                class="field-input"
+                placeholder="Repite tu contraseña"
+                required
+                minlength="8"
+                maxlength="100"
+                autocomplete="new-password"
+                aria-required="true"
+                aria-describedby="confirmPassword-err"
+                title="Escribe de nuevo la misma contraseña"
+              />
+              <button
+                type="button"
+                class="pwd-toggle"
+                id="pwdToggle2"
+                aria-label="Mostrar u ocultar confirmación de contraseña"
+                title="Alternar visibilidad"
+              >
+                <i class="fa-regular fa-eye" id="pwdIcon2" aria-hidden="true"></i>
+              </button>
+            </div>
+            <span class="field-error" id="confirmPassword-err" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="field-group checkbox-group">
+
+            <label class="checkbox-opt" for="newsletter">
+              <input type="checkbox" id="newsletter" name="newsletter" value="yes" />
+              <span class="check-box" aria-hidden="true">
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+              </span>
+              Quiero recibir ofertas y novedades por correo
+            </label>
+          </div>
+
+          <div class="field-group checkbox-group">
+            <label class="checkbox-opt" for="terms">
+
+              <input
+                type="checkbox"
+                id="terms"
+                name="terms"
+                value="accepted"
+                required
+                aria-required="true"
+                aria-describedby="terms-err"
+              />
+              <span class="check-box" aria-hidden="true">
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+              </span>
+              <span>
+                Acepto los
+                <a href="/terminos" title="Leer Términos y Condiciones">Términos y Condiciones</a>
+                y la
+                <a href="/privacidad" title="Leer Política de Privacidad">Política de Privacidad</a>
+                <span class="req-mark" aria-hidden="true" title="Campo obligatorio">*</span>
+              </span>
+            </label>
+            <span class="field-error" id="terms-err" role="alert" aria-live="polite"></span>
+          </div>
+
+          <button
+            type="submit"
+            class="btn-submit"
+            id="submitBtn"
+            aria-label="Crear mi cuenta en CuchoStore"
+            title="Enviar formulario de registro"
+          >
+            <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+            Crear mi cuenta
+          </button>
+
+          <p class="form-login-link">
+            ¿Ya tienes cuenta?
+            <a href="/login" title="Ir a la página de inicio de sesión">
+              Inicia sesión
+            </a>
+          </p>
+
+        </form>
+
+        <div class="success-state" id="successState" role="status" aria-live="assertive" hidden>
+          <div class="success-icon-wrap" aria-hidden="true">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+          <h3 class="success-title">¡Registro exitoso!</h3>
+          <p class="success-desc">
+            Bienvenido/a a CuchoStore. Revisa tu correo para confirmar tu cuenta.
+          </p>
+          <a href="/" class="btn-home" title="Ir a la tienda">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            Ir a la tienda
+          </a>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-copy">
+        <i class="fa-regular fa-copyright" aria-hidden="true"></i>
+        2025 CuchoStore. Todos los derechos reservados.
+      </p>
+      <nav class="footer-nav" aria-label="Enlaces del pie de página">
+        <a href="/privacidad" title="Política de privacidad">Privacidad</a>
+        <a href="/terminos"   title="Términos y condiciones">Términos</a>
+        <a href="/ayuda"      title="Centro de ayuda">Ayuda</a>
+        <a href="/contacto"   title="Formulario de contacto">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html> 
